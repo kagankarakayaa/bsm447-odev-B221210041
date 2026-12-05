@@ -97,7 +97,7 @@ export default function ListScreen({ navigation }) {
           return (
             <TouchableOpacity
               style={styles.satir}
-              onPress={() => navigation.navigate("Detay", { pilot: item })}
+              onPress={() => navigation.navigate("Detay", { pilot: item, liderPuan })}
             >
               {sira <= 3 ? (
                 <View
