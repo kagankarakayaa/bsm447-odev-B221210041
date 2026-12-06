@@ -1,4 +1,6 @@
-import { View, Text, StyleSheet } from "react-native";
+import { useEffect, useState } from "react";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { kayitliMi, kaydet, cikar } from "../storage";
 
 const UYRUKLAR = {
   Dutch: "Hollandalı",
@@ -37,9 +39,26 @@ function Satir({ etiket, deger }) {
 
 export default function DetailScreen({ route }) {
   const { pilot, liderPuan } = route.params;
+  const id = pilot.Driver.driverId;
   const fark = liderPuan - Number(pilot.points);
   const takim = pilot.Constructors.map((t) => t.name).join(", ");
   const uyruk = UYRUKLAR[pilot.Driver.nationality] || pilot.Driver.nationality;
+
+  const [kayitli, setKayitli] = useState(false);
+
+  useEffect(() => {
+    kayitliMi(id).then(setKayitli);
+  }, []);
+
+  async function kaydiDegistir() {
+    if (kayitli) {
+      await cikar(id);
+      setKayitli(false);
+    } else {
+      await kaydet(pilot, liderPuan);
+      setKayitli(true);
+    }
+  }
 
   return (
     <View style={styles.kapsayici}>
@@ -56,6 +75,15 @@ export default function DetailScreen({ route }) {
         etiket="Lidere puan farkı"
         deger={fark === 0 ? "Lider" : `−${fark}`}
       />
+
+      <TouchableOpacity
+        style={[styles.dugme, kayitli && styles.dugmeKayitli]}
+        onPress={kaydiDegistir}
+      >
+        <Text style={styles.dugmeYazi}>
+          {kayitli ? "Kaydedilenlerden çıkar" : "Kaydet"}
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -72,4 +100,13 @@ const styles = StyleSheet.create({
   },
   etiket: { fontSize: 16, color: "#666" },
   deger: { fontSize: 16, fontWeight: "600" },
+  dugme: {
+    marginTop: 24,
+    padding: 14,
+    borderRadius: 8,
+    backgroundColor: "#1e88e5",
+    alignItems: "center",
+  },
+  dugmeKayitli: { backgroundColor: "#e53935" },
+  dugmeYazi: { color: "#fff", fontSize: 16, fontWeight: "bold" },
 });
