@@ -6,7 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    
     "ios": {
       "supportsTablet": true
     },
@@ -19,6 +18,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6049aef2-a497-4172-9197-8222937a7881"
+      }
     }
   }
 }
