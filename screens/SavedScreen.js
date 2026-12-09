@@ -1,16 +1,35 @@
 import { useCallback, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  ActivityIndicator,
+  StyleSheet,
+} from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { kayitlariGetir } from "../storage";
 
 export default function SavedScreen({ navigation }) {
   const [kayitlar, setKayitlar] = useState([]);
+  const [yukleniyor, setYukleniyor] = useState(true);
 
   useFocusEffect(
     useCallback(() => {
-      kayitlariGetir().then(setKayitlar);
+      kayitlariGetir().then((liste) => {
+        setKayitlar(liste);
+        setYukleniyor(false);
+      });
     }, [])
   );
+
+  if (yukleniyor) {
+    return (
+      <View style={styles.ortala}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
 
   return (
     <FlatList
@@ -40,6 +59,7 @@ export default function SavedScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  ortala: { flex: 1, justifyContent: "center", alignItems: "center" },
   bosKapsayici: { flex: 1, justifyContent: "center" },
   bos: { textAlign: "center", color: "#888", fontSize: 16 },
   satir: {
