@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   TouchableOpacity,
   Button,
+  Alert,
   StyleSheet,
 } from "react-native";
 
@@ -41,7 +42,14 @@ export default function ListScreen({ navigation }) {
         json.MRData.StandingsTable.StandingsLists[0].DriverStandings;
       setPilotlar(liste);
     } catch (e) {
-      setHata("Veri alınamadı. İnternet bağlantını kontrol et.");
+      if (yenileme && pilotlar.length > 0) {
+        Alert.alert(
+          "Yenilenemedi",
+          "İnternet bağlantını kontrol et. Eski liste gösteriliyor."
+        );
+      } else {
+        setHata("Veri alınamadı. İnternet bağlantını kontrol et.");
+      }
     } finally {
       setYukleniyor(false);
       setYenileniyor(false);
@@ -97,7 +105,9 @@ export default function ListScreen({ navigation }) {
           return (
             <TouchableOpacity
               style={styles.satir}
-              onPress={() => navigation.navigate("Detay", { pilot: item, liderPuan })}
+              onPress={() =>
+                navigation.navigate("Detay", { pilot: item, liderPuan })
+              }
             >
               {sira <= 3 ? (
                 <View
