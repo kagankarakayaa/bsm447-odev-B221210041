@@ -34,7 +34,9 @@ QR kodu Expo Go ile okutun.
 
 ## Ekran görüntüleri
 
-...
+![Liste](screenshots/liste.png)
+![Detay](screenshots/detay.png)
+![Kaydedilenler](screenshots/kaydedilenler.png)
 
 ## APK
 
