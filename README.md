@@ -44,4 +44,4 @@ QR kodu Expo Go ile okutun.
 
 ## Ekran kaydı
 
-...
+[Ekran kaydını izle](https://www.youtube.com/shorts/tAwXEMWnggQ)
