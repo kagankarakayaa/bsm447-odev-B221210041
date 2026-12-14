@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, Button, StyleSheet } from "react-native";
 import { kayitliMi, kaydet, cikar } from "../storage";
 
 const UYRUKLAR = {
@@ -27,15 +27,6 @@ const UYRUKLAR = {
   Swiss: "İsviçreli",
   Austrian: "Avusturyalı",
 };
-
-function Satir({ etiket, deger }) {
-  return (
-    <View style={styles.satir}>
-      <Text style={styles.etiket}>{etiket}</Text>
-      <Text style={styles.deger}>{deger}</Text>
-    </View>
-  );
-}
 
 export default function DetailScreen({ route }) {
   const { pilot, liderPuan } = route.params;
@@ -65,25 +56,20 @@ export default function DetailScreen({ route }) {
       <Text style={styles.baslik}>
         {pilot.Driver.givenName} {pilot.Driver.familyName}
       </Text>
-
-      <Satir etiket="Sıra" deger={pilot.position} />
-      <Satir etiket="Puan" deger={pilot.points} />
-      <Satir etiket="Galibiyet" deger={pilot.wins} />
-      <Satir etiket="Uyruk" deger={uyruk} />
-      <Satir etiket="Takım" deger={takim} />
-      <Satir
-        etiket="Lidere puan farkı"
-        deger={fark === 0 ? "Lider" : `−${fark}`}
-      />
-
-      <TouchableOpacity
-        style={[styles.dugme, kayitli && styles.dugmeKayitli]}
-        onPress={kaydiDegistir}
-      >
-        <Text style={styles.dugmeYazi}>
-          {kayitli ? "Kaydedilenlerden çıkar" : "Kaydet"}
-        </Text>
-      </TouchableOpacity>
+      <Text style={styles.bilgi}>Sıra: {pilot.position}</Text>
+      <Text style={styles.bilgi}>Puan: {pilot.points}</Text>
+      <Text style={styles.bilgi}>Galibiyet: {pilot.wins}</Text>
+      <Text style={styles.bilgi}>Uyruk: {uyruk}</Text>
+      <Text style={styles.bilgi}>Takım: {takim}</Text>
+      <Text style={styles.bilgi}>
+        Lidere puan farkı: {fark === 0 ? "Lider" : `−${fark}`}
+      </Text>
+      <View style={{ marginTop: 24 }}>
+        <Button
+          title={kayitli ? "Kaydedilenlerden çıkar" : "Kaydet"}
+          onPress={kaydiDegistir}
+        />
+      </View>
     </View>
   );
 }
@@ -91,22 +77,5 @@ export default function DetailScreen({ route }) {
 const styles = StyleSheet.create({
   kapsayici: { flex: 1, padding: 16 },
   baslik: { fontSize: 24, fontWeight: "bold", marginBottom: 16 },
-  satir: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: "#ddd",
-  },
-  etiket: { fontSize: 16, color: "#666" },
-  deger: { fontSize: 16, fontWeight: "600" },
-  dugme: {
-    marginTop: 24,
-    padding: 14,
-    borderRadius: 8,
-    backgroundColor: "#1e88e5",
-    alignItems: "center",
-  },
-  dugmeKayitli: { backgroundColor: "#e53935" },
-  dugmeYazi: { color: "#fff", fontSize: 16, fontWeight: "bold" },
+  bilgi: { fontSize: 16, marginBottom: 8 },
 });

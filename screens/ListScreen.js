@@ -4,10 +4,7 @@ import {
   Text,
   TextInput,
   FlatList,
-  ActivityIndicator,
   TouchableOpacity,
-  Button,
-  Alert,
   StyleSheet,
 } from "react-native";
 
@@ -16,44 +13,27 @@ const ROZET_RENKLERI = { 1: "#FFD700", 2: "#C0C0C0", 3: "#CD7F32" };
 
 export default function ListScreen({ navigation }) {
   const [pilotlar, setPilotlar] = useState([]);
-  const [yukleniyor, setYukleniyor] = useState(true);
   const [yenileniyor, setYenileniyor] = useState(false);
-  const [hata, setHata] = useState(null);
   const [arama, setArama] = useState("");
 
   useEffect(() => {
     veriCek();
   }, []);
 
-  async function veriCek(yenileme = false) {
+  async function veriCek() {
     try {
-      if (yenileme) {
-        setYenileniyor(true);
-      } else {
-        setYukleniyor(true);
-      }
-      setHata(null);
       const cevap = await fetch(API_URL);
-      if (!cevap.ok) {
-        throw new Error("Sunucu hatası");
-      }
       const json = await cevap.json();
-      const liste =
-        json.MRData.StandingsTable.StandingsLists[0].DriverStandings;
-      setPilotlar(liste);
+      setPilotlar(json.MRData.StandingsTable.StandingsLists[0].DriverStandings);
     } catch (e) {
-      if (yenileme && pilotlar.length > 0) {
-        Alert.alert(
-          "Yenilenemedi",
-          "İnternet bağlantını kontrol et. Eski liste gösteriliyor."
-        );
-      } else {
-        setHata("Veri alınamadı. İnternet bağlantını kontrol et.");
-      }
-    } finally {
-      setYukleniyor(false);
-      setYenileniyor(false);
+      // Bağlantı yoksa uygulama çökmesin diye hata yutuluyor
     }
+  }
+
+  async function yenile() {
+    setYenileniyor(true);
+    await veriCek();
+    setYenileniyor(false);
   }
 
   const filtreli = pilotlar.filter((p) => {
@@ -62,24 +42,6 @@ export default function ListScreen({ navigation }) {
   });
 
   const liderPuan = pilotlar.length > 0 ? Number(pilotlar[0].points) : 0;
-
-  if (yukleniyor) {
-    return (
-      <View style={styles.ortala}>
-        <ActivityIndicator size="large" />
-        <Text>Yükleniyor…</Text>
-      </View>
-    );
-  }
-
-  if (hata) {
-    return (
-      <View style={styles.ortala}>
-        <Text>{hata}</Text>
-        <Button title="Tekrar dene" onPress={() => veriCek()} />
-      </View>
-    );
-  }
 
   return (
     <View style={{ flex: 1 }}>
@@ -95,10 +57,7 @@ export default function ListScreen({ navigation }) {
         keyExtractor={(item) => item.Driver.driverId}
         keyboardShouldPersistTaps="handled"
         refreshing={yenileniyor}
-        onRefresh={() => veriCek(true)}
-        ListEmptyComponent={
-          <Text style={styles.bos}>Sonuç bulunamadı</Text>
-        }
+        onRefresh={yenile}
         renderItem={({ item }) => {
           const sira = Number(item.position);
           const fark = liderPuan - Number(item.points);
@@ -139,7 +98,6 @@ export default function ListScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  ortala: { flex: 1, justifyContent: "center", alignItems: "center" },
   arama: {
     margin: 12,
     padding: 10,
@@ -148,13 +106,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     fontSize: 16,
   },
-  bos: { textAlign: "center", marginTop: 24, color: "#888" },
   satir: {
     flexDirection: "row",
     alignItems: "center",
-    padding: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: "#ddd",
+    paddingVertical: 14,
+    paddingHorizontal: 14,
   },
   sira: { width: 36, fontSize: 18, fontWeight: "bold" },
   adAlani: { flex: 1 },

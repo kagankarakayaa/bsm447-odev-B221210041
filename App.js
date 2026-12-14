@@ -26,13 +26,7 @@ export default function App() {
           component={Sekmeler}
           options={{ headerShown: false }}
         />
-        <Stack.Screen
-          name="Detay"
-          component={DetailScreen}
-          options={({ route }) => ({
-           title: `${route.params.pilot.Driver.givenName} ${route.params.pilot.Driver.familyName}`,
-          })}
-         />
+        <Stack.Screen name="Detay" component={DetailScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
