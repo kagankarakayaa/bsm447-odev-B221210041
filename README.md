@@ -40,7 +40,7 @@ QR kodu Expo Go ile okutun.
 
 ## APK
 
-...
+[APK Linki] (https://expo.dev/artifacts/eas/7yvu4I6hMpsFcmUzWE-WPsVBkJQO-M-6SMrP8I4gxac.apk)
 
 ## Ekran kaydı
 

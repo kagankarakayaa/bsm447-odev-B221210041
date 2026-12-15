@@ -23,6 +23,9 @@
       "eas": {
         "projectId": "6049aef2-a497-4172-9197-8222937a7881"
       }
-    }
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
   }
 }
